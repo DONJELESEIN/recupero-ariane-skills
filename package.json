@@ -1,0 +1,32 @@
+{
+  "name": "recupero-ariane-mcp",
+  "version": "1.1.0",
+  "description": "Zero-dependency stdio-to-Streamable-HTTP MCP proxy and MIT agent skills for Recupero Ariane Public Forensics MCP (https://recupero.io/mcp).",
+  "license": "MIT",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "recupero-ariane-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DONJELESEIN/recupero-ariane-skills.git"
+  },
+  "homepage": "https://recupero.io/terminal.html",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "forensics",
+    "sanctions",
+    "ofac",
+    "crypto",
+    "stix",
+    "recupero"
+  ]
+}

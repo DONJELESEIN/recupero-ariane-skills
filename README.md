@@ -1,5 +1,6 @@
 # Recupero Ariane Public Forensics Skills (`skills.sh` — MIT)
 
+[![Recupero MCP connector](https://glama.ai/mcp/connectors/io.recupero/recupero/badges/score.svg)](https://glama.ai/mcp/connectors/io.recupero/recupero)
 [![skills.sh](https://skills.sh/b/DONJELESEIN/recupero-ariane-skills)](https://skills.sh/DONJELESEIN/recupero-ariane-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -41,6 +42,38 @@ Discovery (`GET https://recupero.io/.well-known/mcp/server.json`, `tools/list`) 
       "url": "https://recupero.io/mcp",
       "headers": {
         "Authorization": "Bearer ${ARIANE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+## Local Stdio MCP Proxy (`server.mjs` / Docker)
+
+For MCP hosts that require a local stdio server (including Glama server inspection, Claude Desktop, or containerized agents), this repository includes a zero-dependency Node.js 20+ stdio-to-Streamable-HTTP proxy (`server.mjs`) and minimal `Dockerfile` forwarding directly to `https://recupero.io/mcp`:
+
+```bash
+# Run directly with Node.js >= 20 (unauthenticated discovery + 5 demo calls/hour)
+node server.mjs
+
+# Optional: pass a free self-serve API key for higher limits
+RECUPERO_API_KEY=rk_ariane_... node server.mjs
+
+# Or run via Docker
+docker build -t recupero-ariane-mcp .
+docker run --rm -i recupero-ariane-mcp
+```
+
+MCP client stdio configuration:
+
+```json
+{
+  "mcpServers": {
+    "recupero-ariane": {
+      "command": "node",
+      "args": ["/path/to/recupero-ariane-skills/server.mjs"],
+      "env": {
+        "RECUPERO_API_KEY": "${RECUPERO_API_KEY}"
       }
     }
   }
